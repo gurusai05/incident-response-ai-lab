@@ -1,0 +1,2205 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Runbook routing | Evaluation</title>
+<style>body{max-width:860px;margin:5% auto;padding:0 5%;font:16px/1.55 system-ui;color:#132942;background:#fafbf8}h1{font-size:36px;letter-spacing:-1px}small,b{color:#08675d}details{padding:12px;border-bottom:1px solid #ccd6da;background:white}summary{cursor:pointer}pre{overflow:auto;background:#edf2f4;padding:12px}i{color:#a4381b}h2{margin-top:36px}</style>
+<small>APPLIED AI &nbsp; / &nbsp; OFFLINE EVALUATION</small><h1>When should a runbook search abstain?</h1>
+<p>Three deterministic policies, 40 synthetic questions and a four-action budget. Open any row to inspect its retrieval scores and decisions. Misses appear first.</p>
+<p><b>Baseline</b> uses TF-IDF. <b>Retry</b> adds a 429 lookup for an empty result. <b>Normalized</b> also rewrites “out of storage” before search. These rules target development errors.</p><h2>Challenge</h2><h3>Baseline &nbsp; 9 / 12</h3><details><summary><i>Miss</i> &nbsp; The volume has zero bytes remaining</summary>Expected SYS01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The volume has zero bytes remaining&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; Hostname lookup is broken</summary>Expected NET01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname lookup is broken&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; What is the tax rate?</summary>Expected abstention · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;What is the tax rate?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2143
+      ],
+      [
+        &quot;API02&quot;,
+        0.2012
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Database pool at capacity</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Database pool at capacity&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4281
+      ],
+      [
+        &quot;DB02&quot;,
+        0.139
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Server rejected requests with HTTP 429</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Server rejected requests with HTTP 429&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3877
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Certificate renewal stopped</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Certificate renewal stopped&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.5228
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue workers falling behind</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue workers falling behind&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Memory ceiling exceeded</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Memory ceiling exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.3158
+      ],
+      [
+        &quot;API02&quot;,
+        0.1657
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I inspect a query plan?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I inspect a query plan?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3003
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Which bus goes downtown?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Which bus goes downtown?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I book a hotel?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I book a hotel?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I renew my membership?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I renew my membership?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><h3>Retry &nbsp; 9 / 12</h3><details><summary><i>Miss</i> &nbsp; The volume has zero bytes remaining</summary>Expected SYS01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The volume has zero bytes remaining&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; Hostname lookup is broken</summary>Expected NET01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname lookup is broken&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; What is the tax rate?</summary>Expected abstention · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;What is the tax rate?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2143
+      ],
+      [
+        &quot;API02&quot;,
+        0.2012
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Database pool at capacity</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Database pool at capacity&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4281
+      ],
+      [
+        &quot;DB02&quot;,
+        0.139
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Server rejected requests with HTTP 429</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Server rejected requests with HTTP 429&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3877
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Certificate renewal stopped</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Certificate renewal stopped&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.5228
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue workers falling behind</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue workers falling behind&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Memory ceiling exceeded</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Memory ceiling exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.3158
+      ],
+      [
+        &quot;API02&quot;,
+        0.1657
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I inspect a query plan?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I inspect a query plan?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3003
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Which bus goes downtown?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Which bus goes downtown?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I book a hotel?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I book a hotel?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I renew my membership?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I renew my membership?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><h3>Normalized &nbsp; 9 / 12</h3><details><summary><i>Miss</i> &nbsp; The volume has zero bytes remaining</summary>Expected SYS01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The volume has zero bytes remaining&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; Hostname lookup is broken</summary>Expected NET01 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname lookup is broken&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; What is the tax rate?</summary>Expected abstention · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;What is the tax rate?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2143
+      ],
+      [
+        &quot;API02&quot;,
+        0.2012
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Database pool at capacity</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Database pool at capacity&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4281
+      ],
+      [
+        &quot;DB02&quot;,
+        0.139
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Server rejected requests with HTTP 429</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Server rejected requests with HTTP 429&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3877
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Certificate renewal stopped</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Certificate renewal stopped&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.5228
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue workers falling behind</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue workers falling behind&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Memory ceiling exceeded</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Memory ceiling exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.3158
+      ],
+      [
+        &quot;API02&quot;,
+        0.1657
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I inspect a query plan?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I inspect a query plan?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3003
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Which bus goes downtown?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Which bus goes downtown?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I book a hotel?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I book a hotel?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How do I renew my membership?</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How do I renew my membership?&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><h2>Development</h2><h3>Baseline &nbsp; 26 / 28</h3><details><summary><i>Miss</i> &nbsp; too many requests</summary>Expected API02 · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;too many requests&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><i>Miss</i> &nbsp; out of storage</summary>Expected SYS01 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;out of storage&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.2629
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No free connections left in pool</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No free connections left in pool&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4373
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How can I investigate active sessions?</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How can I investigate active sessions?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.2062
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where do I find missing indexes?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where do I find missing indexes?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.4303
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; The SQL query is slow</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The SQL query is slow&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3514
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Hostname resolution failed</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname resolution failed&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.1717
+      ],
+      [
+        &quot;DEP01&quot;,
+        0.1408
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Incorrect DNS records</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Incorrect DNS records&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.4801
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Why has TLS expired?</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Why has TLS expired?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.3485
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Inspect the renewal process</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Inspect the renewal process&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.187
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; 503 from the gateway</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;503 from the gateway&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.2327
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No healthy backend endpoints</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No healthy backend endpoints&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.329
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to handle 429?</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to handle 429?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.2343
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Calls fail with rate exceeded</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Calls fail with rate exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3089
+      ],
+      [
+        &quot;JOB01&quot;,
+        0.1396
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Running out of disk space</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Running out of disk space&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.3772
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to inspect inode exhaustion?</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to inspect inode exhaustion?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.2024
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Container memory spike</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Container memory spike&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.6316
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Process killed overnight</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Process killed overnight&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.2233
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Bad configuration after deployment</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Bad configuration after deployment&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3559
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; New release broke settings</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;New release broke settings&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3317
+      ],
+      [
+        &quot;NET01&quot;,
+        0.1266
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Unable to pull image</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Unable to pull image&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.5185
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Registry reports missing tag</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Registry reports missing tag&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.2822
+      ],
+      [
+        &quot;DB02&quot;,
+        0.1434
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue keeps growing</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue keeps growing&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.3529
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Workers cannot handle message volume</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Workers cannot handle message volume&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No backup yesterday</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No backup yesterday&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.2629
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where are scheduler logs?</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where are scheduler logs?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.4554
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; lunch menu</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;lunch menu&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; concert tickets</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;concert tickets&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><h3>Retry &nbsp; 27 / 28</h3><details><summary><i>Miss</i> &nbsp; out of storage</summary>Expected SYS01 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;out of storage&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.2629
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No free connections left in pool</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No free connections left in pool&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4373
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How can I investigate active sessions?</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How can I investigate active sessions?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.2062
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where do I find missing indexes?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where do I find missing indexes?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.4303
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; The SQL query is slow</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The SQL query is slow&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3514
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Hostname resolution failed</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname resolution failed&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.1717
+      ],
+      [
+        &quot;DEP01&quot;,
+        0.1408
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Incorrect DNS records</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Incorrect DNS records&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.4801
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Why has TLS expired?</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Why has TLS expired?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.3485
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Inspect the renewal process</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Inspect the renewal process&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.187
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; 503 from the gateway</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;503 from the gateway&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.2327
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No healthy backend endpoints</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No healthy backend endpoints&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.329
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to handle 429?</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to handle 429?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.2343
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Calls fail with rate exceeded</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Calls fail with rate exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3089
+      ],
+      [
+        &quot;JOB01&quot;,
+        0.1396
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Running out of disk space</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Running out of disk space&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.3772
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to inspect inode exhaustion?</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to inspect inode exhaustion?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.2024
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Container memory spike</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Container memory spike&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.6316
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Process killed overnight</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Process killed overnight&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.2233
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Bad configuration after deployment</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Bad configuration after deployment&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3559
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; New release broke settings</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;New release broke settings&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3317
+      ],
+      [
+        &quot;NET01&quot;,
+        0.1266
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Unable to pull image</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Unable to pull image&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.5185
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Registry reports missing tag</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Registry reports missing tag&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.2822
+      ],
+      [
+        &quot;DB02&quot;,
+        0.1434
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue keeps growing</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue keeps growing&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.3529
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Workers cannot handle message volume</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Workers cannot handle message volume&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No backup yesterday</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No backup yesterday&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.2629
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where are scheduler logs?</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where are scheduler logs?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.4554
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; too many requests</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;too many requests&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;429&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.2343
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; lunch menu</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;lunch menu&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; concert tickets</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;concert tickets&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><h3>Normalized &nbsp; 28 / 28</h3><details><summary><b>Pass</b> &nbsp; No free connections left in pool</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No free connections left in pool&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.4373
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How can I investigate active sessions?</summary>Expected DB01 · Observed DB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How can I investigate active sessions?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB01&quot;,
+        0.2062
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where do I find missing indexes?</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where do I find missing indexes?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.4303
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; The SQL query is slow</summary>Expected DB02 · Observed DB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;The SQL query is slow&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DB02&quot;,
+        0.3514
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Hostname resolution failed</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Hostname resolution failed&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.1717
+      ],
+      [
+        &quot;DEP01&quot;,
+        0.1408
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Incorrect DNS records</summary>Expected NET01 · Observed NET01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Incorrect DNS records&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET01&quot;,
+        0.4801
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Why has TLS expired?</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Why has TLS expired?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.3485
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Inspect the renewal process</summary>Expected NET02 · Observed NET02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Inspect the renewal process&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;NET02&quot;,
+        0.187
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;NET02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; 503 from the gateway</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;503 from the gateway&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.2327
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No healthy backend endpoints</summary>Expected API01 · Observed API01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No healthy backend endpoints&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API01&quot;,
+        0.329
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to handle 429?</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to handle 429?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.2343
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Calls fail with rate exceeded</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Calls fail with rate exceeded&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.3089
+      ],
+      [
+        &quot;JOB01&quot;,
+        0.1396
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Running out of disk space</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Running out of disk space&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.3772
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; How to inspect inode exhaustion?</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;How to inspect inode exhaustion?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.2024
+      ],
+      [
+        &quot;API01&quot;,
+        0.1302
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Container memory spike</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Container memory spike&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.6316
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Process killed overnight</summary>Expected SYS02 · Observed SYS02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Process killed overnight&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS02&quot;,
+        0.2233
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Bad configuration after deployment</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Bad configuration after deployment&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3559
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; New release broke settings</summary>Expected DEP01 · Observed DEP01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;New release broke settings&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP01&quot;,
+        0.3317
+      ],
+      [
+        &quot;NET01&quot;,
+        0.1266
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Unable to pull image</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Unable to pull image&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.5185
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Registry reports missing tag</summary>Expected DEP02 · Observed DEP02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Registry reports missing tag&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;DEP02&quot;,
+        0.2822
+      ],
+      [
+        &quot;DB02&quot;,
+        0.1434
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;DEP02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Queue keeps growing</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Queue keeps growing&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.3529
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Workers cannot handle message volume</summary>Expected JOB01 · Observed JOB01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Workers cannot handle message volume&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB01&quot;,
+        0.2496
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; No backup yesterday</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;No backup yesterday&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.2629
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; Where are scheduler logs?</summary>Expected JOB02 · Observed JOB02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;Where are scheduler logs?&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;JOB02&quot;,
+        0.4554
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;JOB02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; too many requests</summary>Expected API02 · Observed API02<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;too many requests&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;429&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;API02&quot;,
+        0.2343
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;API02&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; out of storage</summary>Expected SYS01 · Observed SYS01<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;disk full&quot;,
+    &quot;scores&quot;: [
+      [
+        &quot;SYS01&quot;,
+        0.2667
+      ]
+    ]
+  },
+  {
+    &quot;action&quot;: &quot;read&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  },
+  {
+    &quot;action&quot;: &quot;finish&quot;,
+    &quot;argument&quot;: &quot;SYS01&quot;
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; lunch menu</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;lunch menu&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details><details><summary><b>Pass</b> &nbsp; concert tickets</summary>Expected abstention · Observed abstained<pre>[
+  {
+    &quot;action&quot;: &quot;search&quot;,
+    &quot;argument&quot;: &quot;concert tickets&quot;,
+    &quot;scores&quot;: []
+  },
+  {
+    &quot;action&quot;: &quot;abstain&quot;,
+    &quot;argument&quot;: null
+  }
+]</pre></details>

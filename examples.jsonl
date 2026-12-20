@@ -1,0 +1,2 @@
+{"ticket":"A1","response":"{\"source\":\"A1\",\"service\":\"billing\",\"status\":\"resolved\",\"minutes\":14}"}
+{"ticket":"A2","response":"{\"source\":\"A1\",\"service\":\"checkout\",\"status\":\"resolved\",\"minutes\":8}"}

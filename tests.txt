@@ -1,0 +1,38 @@
+test_empty_context (test_benchmark.TestRunner.test_empty_context) ... ok
+test_mock_generation (test_benchmark.TestRunner.test_mock_generation) ... ok
+test_reject_invalid (test_benchmark.TestRunner.test_reject_invalid) ... ok
+test_scores (test_benchmark.TestRunner.test_scores) ... ok
+test_stale_citation (test_benchmark.TestRunner.test_stale_citation) ... ok
+test_A1_citation (test_projects.Checks.test_A1_citation) ... ok
+test_A1_invalid_JSON (test_projects.Checks.test_A1_invalid_JSON) ... ok
+test_A1_minutes (test_projects.Checks.test_A1_minutes) ... ok
+test_A1_schema (test_projects.Checks.test_A1_schema) ... ok
+test_A1_service (test_projects.Checks.test_A1_service) ... ok
+test_A1_status (test_projects.Checks.test_A1_status) ... ok
+test_A1_valid (test_projects.Checks.test_A1_valid) ... ok
+test_A2_citation (test_projects.Checks.test_A2_citation) ... ok
+test_A2_invalid_JSON (test_projects.Checks.test_A2_invalid_JSON) ... ok
+test_A2_minutes (test_projects.Checks.test_A2_minutes) ... ok
+test_A2_schema (test_projects.Checks.test_A2_schema) ... ok
+test_A2_service (test_projects.Checks.test_A2_service) ... ok
+test_A2_status (test_projects.Checks.test_A2_status) ... ok
+test_A2_valid (test_projects.Checks.test_A2_valid) ... ok
+test_A3_citation (test_projects.Checks.test_A3_citation) ... ok
+test_A3_invalid_JSON (test_projects.Checks.test_A3_invalid_JSON) ... ok
+test_A3_minutes (test_projects.Checks.test_A3_minutes) ... ok
+test_A3_schema (test_projects.Checks.test_A3_schema) ... ok
+test_A3_service (test_projects.Checks.test_A3_service) ... ok
+test_A3_status (test_projects.Checks.test_A3_status) ... ok
+test_A3_valid (test_projects.Checks.test_A3_valid) ... ok
+test_source (test_projects.Checks.test_source) ... ok
+test_unknown (test_projects.Checks.test_unknown) ... ok
+test_abstain (test_replay.Runner.test_abstain) ... ok
+test_bad_source (test_replay.Runner.test_bad_source) ... ok
+test_budget (test_replay.Runner.test_budget) ... ok
+test_fake_citation (test_replay.Runner.test_fake_citation) ... ok
+test_retry (test_replay.Runner.test_retry) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.027s
+
+OK

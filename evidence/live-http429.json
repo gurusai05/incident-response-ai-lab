@@ -1,0 +1,12 @@
+﻿{
+  "matches": [
+    [
+      "API02",
+      0.3877
+    ]
+  ],
+  "sources": {
+    "API02": "HTTP 429 rate limit exceeded. Respect Retry-After and use exponential backoff."
+  },
+  "draft": "Handle HTTP 429 errors by respecting the Retry-After header and using exponential backoff. [API02]"
+}

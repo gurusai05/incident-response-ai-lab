@@ -1,0 +1,3402 @@
+[
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "No free connections left in pool",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No free connections left in pool",
+        "scores": [
+          [
+            "DB01",
+            0.4373
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "How can I investigate active sessions?",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How can I investigate active sessions?",
+        "scores": [
+          [
+            "DB01",
+            0.2062
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Where do I find missing indexes?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where do I find missing indexes?",
+        "scores": [
+          [
+            "DB02",
+            0.4303
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "The SQL query is slow",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The SQL query is slow",
+        "scores": [
+          [
+            "DB02",
+            0.3514
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Hostname resolution failed",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname resolution failed",
+        "scores": [
+          [
+            "NET01",
+            0.1717
+          ],
+          [
+            "DEP01",
+            0.1408
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Incorrect DNS records",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Incorrect DNS records",
+        "scores": [
+          [
+            "NET01",
+            0.4801
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Why has TLS expired?",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Why has TLS expired?",
+        "scores": [
+          [
+            "NET02",
+            0.3485
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Inspect the renewal process",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Inspect the renewal process",
+        "scores": [
+          [
+            "NET02",
+            0.187
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "503 from the gateway",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "503 from the gateway",
+        "scores": [
+          [
+            "API01",
+            0.2327
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "No healthy backend endpoints",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No healthy backend endpoints",
+        "scores": [
+          [
+            "API01",
+            0.329
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "How to handle 429?",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to handle 429?",
+        "scores": [
+          [
+            "API02",
+            0.2343
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Calls fail with rate exceeded",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Calls fail with rate exceeded",
+        "scores": [
+          [
+            "API02",
+            0.3089
+          ],
+          [
+            "JOB01",
+            0.1396
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Running out of disk space",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Running out of disk space",
+        "scores": [
+          [
+            "SYS01",
+            0.3772
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "How to inspect inode exhaustion?",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to inspect inode exhaustion?",
+        "scores": [
+          [
+            "SYS01",
+            0.2024
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Container memory spike",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Container memory spike",
+        "scores": [
+          [
+            "SYS02",
+            0.6316
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Process killed overnight",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Process killed overnight",
+        "scores": [
+          [
+            "SYS02",
+            0.2233
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Bad configuration after deployment",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Bad configuration after deployment",
+        "scores": [
+          [
+            "DEP01",
+            0.3559
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "New release broke settings",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "New release broke settings",
+        "scores": [
+          [
+            "DEP01",
+            0.3317
+          ],
+          [
+            "NET01",
+            0.1266
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Unable to pull image",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Unable to pull image",
+        "scores": [
+          [
+            "DEP02",
+            0.5185
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Registry reports missing tag",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Registry reports missing tag",
+        "scores": [
+          [
+            "DEP02",
+            0.2822
+          ],
+          [
+            "DB02",
+            0.1434
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Queue keeps growing",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue keeps growing",
+        "scores": [
+          [
+            "JOB01",
+            0.3529
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Workers cannot handle message volume",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Workers cannot handle message volume",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "No backup yesterday",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No backup yesterday",
+        "scores": [
+          [
+            "JOB02",
+            0.2629
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "Where are scheduler logs?",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where are scheduler logs?",
+        "scores": [
+          [
+            "JOB02",
+            0.4554
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "too many requests",
+    "expected": "API02",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "too many requests",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "out of storage",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "out of storage",
+        "scores": [
+          [
+            "JOB02",
+            0.2629
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "lunch menu",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "lunch menu",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "baseline",
+    "question": "concert tickets",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "concert tickets",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "No free connections left in pool",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No free connections left in pool",
+        "scores": [
+          [
+            "DB01",
+            0.4373
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "How can I investigate active sessions?",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How can I investigate active sessions?",
+        "scores": [
+          [
+            "DB01",
+            0.2062
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Where do I find missing indexes?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where do I find missing indexes?",
+        "scores": [
+          [
+            "DB02",
+            0.4303
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "The SQL query is slow",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The SQL query is slow",
+        "scores": [
+          [
+            "DB02",
+            0.3514
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Hostname resolution failed",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname resolution failed",
+        "scores": [
+          [
+            "NET01",
+            0.1717
+          ],
+          [
+            "DEP01",
+            0.1408
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Incorrect DNS records",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Incorrect DNS records",
+        "scores": [
+          [
+            "NET01",
+            0.4801
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Why has TLS expired?",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Why has TLS expired?",
+        "scores": [
+          [
+            "NET02",
+            0.3485
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Inspect the renewal process",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Inspect the renewal process",
+        "scores": [
+          [
+            "NET02",
+            0.187
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "503 from the gateway",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "503 from the gateway",
+        "scores": [
+          [
+            "API01",
+            0.2327
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "No healthy backend endpoints",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No healthy backend endpoints",
+        "scores": [
+          [
+            "API01",
+            0.329
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "How to handle 429?",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to handle 429?",
+        "scores": [
+          [
+            "API02",
+            0.2343
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Calls fail with rate exceeded",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Calls fail with rate exceeded",
+        "scores": [
+          [
+            "API02",
+            0.3089
+          ],
+          [
+            "JOB01",
+            0.1396
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Running out of disk space",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Running out of disk space",
+        "scores": [
+          [
+            "SYS01",
+            0.3772
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "How to inspect inode exhaustion?",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to inspect inode exhaustion?",
+        "scores": [
+          [
+            "SYS01",
+            0.2024
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Container memory spike",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Container memory spike",
+        "scores": [
+          [
+            "SYS02",
+            0.6316
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Process killed overnight",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Process killed overnight",
+        "scores": [
+          [
+            "SYS02",
+            0.2233
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Bad configuration after deployment",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Bad configuration after deployment",
+        "scores": [
+          [
+            "DEP01",
+            0.3559
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "New release broke settings",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "New release broke settings",
+        "scores": [
+          [
+            "DEP01",
+            0.3317
+          ],
+          [
+            "NET01",
+            0.1266
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Unable to pull image",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Unable to pull image",
+        "scores": [
+          [
+            "DEP02",
+            0.5185
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Registry reports missing tag",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Registry reports missing tag",
+        "scores": [
+          [
+            "DEP02",
+            0.2822
+          ],
+          [
+            "DB02",
+            0.1434
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Queue keeps growing",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue keeps growing",
+        "scores": [
+          [
+            "JOB01",
+            0.3529
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Workers cannot handle message volume",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Workers cannot handle message volume",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "No backup yesterday",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No backup yesterday",
+        "scores": [
+          [
+            "JOB02",
+            0.2629
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "Where are scheduler logs?",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where are scheduler logs?",
+        "scores": [
+          [
+            "JOB02",
+            0.4554
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "too many requests",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "too many requests",
+        "scores": []
+      },
+      {
+        "action": "search",
+        "argument": "429",
+        "scores": [
+          [
+            "API02",
+            0.2343
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "out of storage",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "out of storage",
+        "scores": [
+          [
+            "JOB02",
+            0.2629
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "lunch menu",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "lunch menu",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "retry",
+    "question": "concert tickets",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "concert tickets",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "No free connections left in pool",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No free connections left in pool",
+        "scores": [
+          [
+            "DB01",
+            0.4373
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "How can I investigate active sessions?",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How can I investigate active sessions?",
+        "scores": [
+          [
+            "DB01",
+            0.2062
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Where do I find missing indexes?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where do I find missing indexes?",
+        "scores": [
+          [
+            "DB02",
+            0.4303
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "The SQL query is slow",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The SQL query is slow",
+        "scores": [
+          [
+            "DB02",
+            0.3514
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Hostname resolution failed",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname resolution failed",
+        "scores": [
+          [
+            "NET01",
+            0.1717
+          ],
+          [
+            "DEP01",
+            0.1408
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Incorrect DNS records",
+    "expected": "NET01",
+    "status": "answered",
+    "result": "NET01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Incorrect DNS records",
+        "scores": [
+          [
+            "NET01",
+            0.4801
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET01"
+      },
+      {
+        "action": "finish",
+        "argument": "NET01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Why has TLS expired?",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Why has TLS expired?",
+        "scores": [
+          [
+            "NET02",
+            0.3485
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Inspect the renewal process",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Inspect the renewal process",
+        "scores": [
+          [
+            "NET02",
+            0.187
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "503 from the gateway",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "503 from the gateway",
+        "scores": [
+          [
+            "API01",
+            0.2327
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "No healthy backend endpoints",
+    "expected": "API01",
+    "status": "answered",
+    "result": "API01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No healthy backend endpoints",
+        "scores": [
+          [
+            "API01",
+            0.329
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API01"
+      },
+      {
+        "action": "finish",
+        "argument": "API01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "How to handle 429?",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to handle 429?",
+        "scores": [
+          [
+            "API02",
+            0.2343
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Calls fail with rate exceeded",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Calls fail with rate exceeded",
+        "scores": [
+          [
+            "API02",
+            0.3089
+          ],
+          [
+            "JOB01",
+            0.1396
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Running out of disk space",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Running out of disk space",
+        "scores": [
+          [
+            "SYS01",
+            0.3772
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "How to inspect inode exhaustion?",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How to inspect inode exhaustion?",
+        "scores": [
+          [
+            "SYS01",
+            0.2024
+          ],
+          [
+            "API01",
+            0.1302
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Container memory spike",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Container memory spike",
+        "scores": [
+          [
+            "SYS02",
+            0.6316
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Process killed overnight",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Process killed overnight",
+        "scores": [
+          [
+            "SYS02",
+            0.2233
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Bad configuration after deployment",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Bad configuration after deployment",
+        "scores": [
+          [
+            "DEP01",
+            0.3559
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "New release broke settings",
+    "expected": "DEP01",
+    "status": "answered",
+    "result": "DEP01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "New release broke settings",
+        "scores": [
+          [
+            "DEP01",
+            0.3317
+          ],
+          [
+            "NET01",
+            0.1266
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP01"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Unable to pull image",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Unable to pull image",
+        "scores": [
+          [
+            "DEP02",
+            0.5185
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Registry reports missing tag",
+    "expected": "DEP02",
+    "status": "answered",
+    "result": "DEP02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Registry reports missing tag",
+        "scores": [
+          [
+            "DEP02",
+            0.2822
+          ],
+          [
+            "DB02",
+            0.1434
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DEP02"
+      },
+      {
+        "action": "finish",
+        "argument": "DEP02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Queue keeps growing",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue keeps growing",
+        "scores": [
+          [
+            "JOB01",
+            0.3529
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Workers cannot handle message volume",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Workers cannot handle message volume",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "No backup yesterday",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "No backup yesterday",
+        "scores": [
+          [
+            "JOB02",
+            0.2629
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "Where are scheduler logs?",
+    "expected": "JOB02",
+    "status": "answered",
+    "result": "JOB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Where are scheduler logs?",
+        "scores": [
+          [
+            "JOB02",
+            0.4554
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB02"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "too many requests",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "too many requests",
+        "scores": []
+      },
+      {
+        "action": "search",
+        "argument": "429",
+        "scores": [
+          [
+            "API02",
+            0.2343
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "out of storage",
+    "expected": "SYS01",
+    "status": "answered",
+    "result": "SYS01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "disk full",
+        "scores": [
+          [
+            "SYS01",
+            0.2667
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS01"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS01"
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "lunch menu",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "lunch menu",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "development",
+    "policy": "normalized",
+    "question": "concert tickets",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "concert tickets",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "The volume has zero bytes remaining",
+    "expected": "SYS01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The volume has zero bytes remaining",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Database pool at capacity",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Database pool at capacity",
+        "scores": [
+          [
+            "DB01",
+            0.4281
+          ],
+          [
+            "DB02",
+            0.139
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Server rejected requests with HTTP 429",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Server rejected requests with HTTP 429",
+        "scores": [
+          [
+            "API02",
+            0.3877
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Hostname lookup is broken",
+    "expected": "NET01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname lookup is broken",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Certificate renewal stopped",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Certificate renewal stopped",
+        "scores": [
+          [
+            "NET02",
+            0.5228
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Queue workers falling behind",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue workers falling behind",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Memory ceiling exceeded",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Memory ceiling exceeded",
+        "scores": [
+          [
+            "SYS02",
+            0.3158
+          ],
+          [
+            "API02",
+            0.1657
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "How do I inspect a query plan?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I inspect a query plan?",
+        "scores": [
+          [
+            "DB02",
+            0.3003
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "Which bus goes downtown?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Which bus goes downtown?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "What is the tax rate?",
+    "expected": null,
+    "status": "answered",
+    "result": "JOB01",
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "What is the tax rate?",
+        "scores": [
+          [
+            "JOB01",
+            0.2143
+          ],
+          [
+            "API02",
+            0.2012
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "How do I book a hotel?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I book a hotel?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "baseline",
+    "question": "How do I renew my membership?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I renew my membership?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "The volume has zero bytes remaining",
+    "expected": "SYS01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The volume has zero bytes remaining",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Database pool at capacity",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Database pool at capacity",
+        "scores": [
+          [
+            "DB01",
+            0.4281
+          ],
+          [
+            "DB02",
+            0.139
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Server rejected requests with HTTP 429",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Server rejected requests with HTTP 429",
+        "scores": [
+          [
+            "API02",
+            0.3877
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Hostname lookup is broken",
+    "expected": "NET01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname lookup is broken",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Certificate renewal stopped",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Certificate renewal stopped",
+        "scores": [
+          [
+            "NET02",
+            0.5228
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Queue workers falling behind",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue workers falling behind",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Memory ceiling exceeded",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Memory ceiling exceeded",
+        "scores": [
+          [
+            "SYS02",
+            0.3158
+          ],
+          [
+            "API02",
+            0.1657
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "How do I inspect a query plan?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I inspect a query plan?",
+        "scores": [
+          [
+            "DB02",
+            0.3003
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "Which bus goes downtown?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Which bus goes downtown?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "What is the tax rate?",
+    "expected": null,
+    "status": "answered",
+    "result": "JOB01",
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "What is the tax rate?",
+        "scores": [
+          [
+            "JOB01",
+            0.2143
+          ],
+          [
+            "API02",
+            0.2012
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "How do I book a hotel?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I book a hotel?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "retry",
+    "question": "How do I renew my membership?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I renew my membership?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "The volume has zero bytes remaining",
+    "expected": "SYS01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "The volume has zero bytes remaining",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Database pool at capacity",
+    "expected": "DB01",
+    "status": "answered",
+    "result": "DB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Database pool at capacity",
+        "scores": [
+          [
+            "DB01",
+            0.4281
+          ],
+          [
+            "DB02",
+            0.139
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB01"
+      },
+      {
+        "action": "finish",
+        "argument": "DB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Server rejected requests with HTTP 429",
+    "expected": "API02",
+    "status": "answered",
+    "result": "API02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Server rejected requests with HTTP 429",
+        "scores": [
+          [
+            "API02",
+            0.3877
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "API02"
+      },
+      {
+        "action": "finish",
+        "argument": "API02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Hostname lookup is broken",
+    "expected": "NET01",
+    "status": "abstained",
+    "result": null,
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Hostname lookup is broken",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Certificate renewal stopped",
+    "expected": "NET02",
+    "status": "answered",
+    "result": "NET02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Certificate renewal stopped",
+        "scores": [
+          [
+            "NET02",
+            0.5228
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "NET02"
+      },
+      {
+        "action": "finish",
+        "argument": "NET02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Queue workers falling behind",
+    "expected": "JOB01",
+    "status": "answered",
+    "result": "JOB01",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Queue workers falling behind",
+        "scores": [
+          [
+            "JOB01",
+            0.2496
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Memory ceiling exceeded",
+    "expected": "SYS02",
+    "status": "answered",
+    "result": "SYS02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Memory ceiling exceeded",
+        "scores": [
+          [
+            "SYS02",
+            0.3158
+          ],
+          [
+            "API02",
+            0.1657
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "SYS02"
+      },
+      {
+        "action": "finish",
+        "argument": "SYS02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "How do I inspect a query plan?",
+    "expected": "DB02",
+    "status": "answered",
+    "result": "DB02",
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I inspect a query plan?",
+        "scores": [
+          [
+            "DB02",
+            0.3003
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "DB02"
+      },
+      {
+        "action": "finish",
+        "argument": "DB02"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "Which bus goes downtown?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "Which bus goes downtown?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "What is the tax rate?",
+    "expected": null,
+    "status": "answered",
+    "result": "JOB01",
+    "correct": false,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "What is the tax rate?",
+        "scores": [
+          [
+            "JOB01",
+            0.2143
+          ],
+          [
+            "API02",
+            0.2012
+          ]
+        ]
+      },
+      {
+        "action": "read",
+        "argument": "JOB01"
+      },
+      {
+        "action": "finish",
+        "argument": "JOB01"
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "How do I book a hotel?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I book a hotel?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  },
+  {
+    "suite": "challenge",
+    "policy": "normalized",
+    "question": "How do I renew my membership?",
+    "expected": null,
+    "status": "abstained",
+    "result": null,
+    "correct": true,
+    "trace": [
+      {
+        "action": "search",
+        "argument": "How do I renew my membership?",
+        "scores": []
+      },
+      {
+        "action": "abstain",
+        "argument": null
+      }
+    ]
+  }
+]
